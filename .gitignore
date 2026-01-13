@@ -1,0 +1,23 @@
+# 1. First, create the .gitignore file properly
+Set-Content -Path .gitignore -Value @"
+node_modules/
+.next/
+out/
+.env.local
+.env.development.local
+.env.production.local
+.env.test.local
+.env
+*.log
+.DS_Store
+.next/cache/
+"@
+
+# 2. Remove everything from Git cache
+git rm -r --cached .
+
+# 3. Add files again (Git will respect .gitignore)
+git add .
+
+# 4. Check what's being tracked
+git status
